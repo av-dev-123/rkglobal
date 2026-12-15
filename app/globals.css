@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navyDark: #0b2240;
+  --color-navyDeep: #091b33;
+  --color-brandBlue: #0f5fa8;
+  --color-brandBlueLight: #2884d8;
+  --color-brandGold: #d4af37;
+  --color-brandGoldDark: #aa8218;
+  --color-waGreen: #25d366;
+  --font-heading: var(--font-montserrat);
+  --font-body: var(--font-open-sans);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0f5fa8;
+      border-radius: 999px;
+    }
+
+    /* Hero background sits behind the single foreground banner image. */
+    .hero-section {
+      background:
+        radial-gradient(ellipse at 82% 48%, rgba(40, 132, 216, 0.16), transparent 42%),
+        radial-gradient(ellipse at 12% 88%, rgba(212, 175, 55, 0.09), transparent 38%),
+        linear-gradient(120deg, #ffffff 0%, #f8fbff 52%, #e8f2fc 100%);
+    }
+
+    /* Premium Gold Seal Badge */
+    .gold-seal {
+      background: radial-gradient(circle at 30% 30%, #fff0a8 0%, #e5be46 38%, #a67c14 82%, #6e4e05 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.7);
+    }
+    .gold-seal-inner {
+      background: radial-gradient(circle at 50% 35%, #232830 0%, #0d1117 100%);
+      border: 2px solid #f3d266;
+    }
+
+    /* Section Title Flanking Lines */
+    .title-with-lines {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    .title-with-lines::before,
+    .title-with-lines::after {
+      content: '';
+      height: 2px;
+      flex: 1;
+      max-width: 140px;
+      background: linear-gradient(90deg, transparent, #94a3b8);
+    }
+    .title-with-lines::after {
+      background: linear-gradient(90deg, #94a3b8, transparent);
+    }
+    .title-with-lines-light::before {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45));
+    }
+    .title-with-lines-light::after {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent);
+    }
+
+    /* Real Leaflet World Map Export Styling */
+    #real-export-map {
+      height: 450px;
+      width: 100%;
+      background: #061830;
+      z-index: 1;
+    }
+    @media (min-width: 640px) {
+      #real-export-map {
+        height: 510px;
+      }
+    }
+    .leaflet-container {
+      background: #061830 !important;
+      font-family: 'Open Sans', sans-serif !important;
+    }
+    .leaflet-control-attribution {
+      background: rgba(6, 24, 48, 0.78) !important;
+      color: #94a3b8 !important;
+      font-size: 10px !important;
+      border-top-left-radius: 6px;
+    }
+    .leaflet-control-attribution a {
+      color: #38bdf8 !important;
+    }
+    .leaflet-control-zoom a {
+      background-color: rgba(11, 34, 64, 0.92) !important;
+      color: #f8fafc !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background-color: #0f5fa8 !important;
+      color: #d4af37 !important;
+    }
+
+    /* Animated Export Trade Route Lines on Real Map */
+    .export-route-arc {
+      stroke-dasharray: 9 7;
+      animation: dashFlow 22s linear infinite;
+      transition: stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -420;
+      }
+    }
+
+    /* Non-Button Map Coordinate Pin & Label */
+    .map-pin-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .map-pin-dot {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #d4af37;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.95);
+      flex-shrink: 0;
+    }
+    .map-pin-dot::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(212, 175, 55, 0.8);
+      animation: pinRipple 2.2s infinite ease-out;
+    }
+    .map-pin-origin .map-pin-dot {
+      width: 15px;
+      height: 15px;
+      background: #22c55e;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.95);
+    }
+    .map-pin-origin .map-pin-dot::after {
+      border-color: rgba(34, 197, 94, 0.85);
+    }
+    @keyframes pinRipple {
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .map-pin-tag {
+      background: rgba(6, 24, 48, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 2.5px solid #d4af37;
+      color: #f8fafc;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .map-pin-origin .map-pin-tag {
+      border-left-color: #22c55e;
+      background: rgba(6, 36, 24, 0.92);
+    }
+    .map-pin-wrapper:hover .map-pin-tag,
+    .map-pin-wrapper.is-active .map-pin-tag {
+      border-color: #d4af37;
+      transform: translateY(-1px);
+    }
+
+    /* Subtle Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .leaflet-tile-pane {
+      filter: invert(92%) hue-rotate(185deg) brightness(78%) contrast(110%) saturate(55%);
+    }
+    .logo{
+        display: inline-flex;
+    }
+    .logo img{
+        width: 100%;
+        height: auto;
+        max-width: 100px;
+        object-fit: contain;
+    }
