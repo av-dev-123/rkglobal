@@ -35,7 +35,7 @@ export const productCategories = [
     subtitle: "Stronger Roots. Higher Yields.",
     icon: "fa-gear",
     image:
-      "/images/rotavator-cover.png",
+      "/images/rotavator-cover.PNG",
     gallery: [1, 2, 3, 4, 5, 6, 7, 9, 10].map(
       (imageNumber) => `/images/rotavator-img-${imageNumber}.PNG`,
     ),
@@ -48,7 +48,7 @@ export const productCategories = [
     subtitle: "Drive with Confidence.",
     icon: "fa-truck-front",
     image:
-     "/images/auto-parts-cover.png",
+     "/images/auto-parts-cover.PNG",
     gallery: [1, 2, 3, 4].map(
       (imageNumber) => `/images/auto-img-${imageNumber}.PNG`,
     ),

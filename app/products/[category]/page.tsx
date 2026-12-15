@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { productCategories } from "@/app/data/product-categories";
 import ProductGallery from "@/app/components/product-gallery";
+import { createPageMetadata, serializeJsonLd, SITE_URL } from "@/app/seo";
 
 type ProductCategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -63,12 +64,20 @@ export const generateMetadata = async ({
   const { category: slug } = await params;
   const category = getCategory(slug);
 
-  return {
-    title: category
-      ? `${category.title} | R.K GLOBAL CO.`
-      : "Products | R.K GLOBAL CO.",
-    description: category?.description,
-  };
+  if (!category) {
+    return {
+      title: "Product category not found",
+      robots: { index: false, follow: true },
+    };
+  }
+
+  return createPageMetadata({
+    title: `${category.title} Manufacturer`,
+    description: category.description,
+    path: `/products/${category.slug}`,
+    image: category.image,
+    imageAlt: `${category.title} product range`,
+  });
 };
 
 const ProductCategoryContent = async ({ params }: ProductCategoryPageProps) => {
@@ -81,9 +90,37 @@ const ProductCategoryContent = async ({ params }: ProductCategoryPageProps) => {
     `Product Enquiry - ${category.title}`,
   );
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rkglobalco1%40gmail.com&su=${enquirySubject}`;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: `${SITE_URL}/products`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: category.title,
+        item: `${SITE_URL}/products/${category.slug}`,
+      },
+    ],
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       <section className="relative isolate overflow-hidden bg-gradient-to-r from-[#071931] via-navyDark to-brandBlue text-white">
         <div
           aria-hidden="true"

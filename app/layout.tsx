@@ -4,6 +4,15 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import {
+  DEFAULT_OG_IMAGE,
+  organizationJsonLd,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  serializeJsonLd,
+  websiteJsonLd,
+} from "./seo";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -16,8 +25,43 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "R.K GLOBAL CO. | Manufacturer",
-  description: "Driving Quality, Powering Performance",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Parts Manufacturer & Exporter`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: "/",
+    title: `${SITE_NAME} | Bicycle, Tractor, Rotavator & Auto Parts`,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        alt: `${SITE_NAME} product range and export markets`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | Bicycle, Tractor, Rotavator & Auto Parts`,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => (
@@ -41,6 +85,13 @@ const RootLayout = ({ children }: LayoutProps<"/">) => (
     </head>
 
     <body className="min-h-full flex flex-col">
+      {[organizationJsonLd, websiteJsonLd].map((jsonLd) => (
+        <script
+          key={jsonLd["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        />
+      ))}
       <Header />
       {children}
       <Footer />

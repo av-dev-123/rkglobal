@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { productCategories } from "../data/product-categories";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "About Us | R.K GLOBAL CO.",
+export const metadata = createPageMetadata({
+  title: "About Us",
   description:
     "Learn about R.K GLOBAL CO., a manufacturer of bicycle, tractor, rotavator, and auto parts.",
-};
+  path: "/about",
+});
 
 const priorities = [
   ["fa-shield-halved", "Quality first", "We focus on durable products and dependable standards."],

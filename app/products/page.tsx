@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { productCategories } from "@/app/data/product-categories";
 import ProductGallery from "@/app/components/product-gallery";
+import { createPageMetadata } from "@/app/seo";
 
-export const metadata: Metadata = {
-  title: "All Products | R.K GLOBAL CO.",
+export const metadata = createPageMetadata({
+  title: "All Products",
   description:
     "Browse R.K GLOBAL CO.'s bicycle, tractor, rotavator, and auto parts by category.",
-};
+  path: "/products",
+});
 
 const ProductsPage = () => (
   <main>
