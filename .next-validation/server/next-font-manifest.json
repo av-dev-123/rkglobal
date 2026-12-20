@@ -1,0 +1,27 @@
+{
+  "app": {
+    "[project]/app/_not-found/page": [
+      "static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/db4845a53d7a5ff7-s.p.1wc2mf9hp9pav.woff2"
+    ],
+    "[project]/app/about/page": [
+      "static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/db4845a53d7a5ff7-s.p.1wc2mf9hp9pav.woff2"
+    ],
+    "[project]/app/page": [
+      "static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/db4845a53d7a5ff7-s.p.1wc2mf9hp9pav.woff2"
+    ],
+    "[project]/app/products/[category]/page": [
+      "static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/db4845a53d7a5ff7-s.p.1wc2mf9hp9pav.woff2"
+    ],
+    "[project]/app/products/page": [
+      "static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/db4845a53d7a5ff7-s.p.1wc2mf9hp9pav.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

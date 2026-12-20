@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { productCategories } from "@/app/data/product-categories";
@@ -77,6 +78,8 @@ export const generateMetadata = async ({
     path: `/products/${category.slug}`,
     image: category.image,
     imageAlt: `${category.title} product range`,
+    imageWidth: category.imageWidth,
+    imageHeight: category.imageHeight,
   });
 };
 
@@ -153,9 +156,12 @@ const ProductCategoryContent = async ({ params }: ProductCategoryPageProps) => {
           </div>
 
           <div className="lg:col-span-2 overflow-hidden rounded-2xl border-4 border-white/15 shadow-2xl">
-            <img
+            <Image
               src={category.image}
               alt={category.title}
+              width={category.imageWidth}
+              height={category.imageHeight}
+              sizes="(min-width: 1280px) 28rem, (min-width: 1024px) 40vw, 100vw"
               className="h-auto w-full object-contain"
             />
           </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { productCategories } from "../data/product-categories";
 
@@ -183,9 +184,11 @@ const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <Link href="/" className="shrink-0 transition-opacity duration-200 hover:opacity-80">
-              <img
+              <Image
                 src="/images/logo.png"
                 alt="R.K. Global Co. logo"
+                width={559}
+                height={559}
                 className="h-24 w-auto"
               />
             </Link>

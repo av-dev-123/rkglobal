@@ -373,7 +373,7 @@ const Home = () => {
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brandBlue/15 via-transparent to-brandGold/20 blur-xl" />
               <div className="relative z-10 mx-auto aspect-video w-full max-w-2xl overflow-hidden rounded-3xl shadow-2xl">
                 <Image
-                  src="/assets/homepage-banner.png"
+                  src="/assets/homepage-banner.webp"
                   alt="R.K Global Company welcome banner with product categories, export markets, and company information"
                   fill
                   sizes="(min-width: 1280px) 42rem, (min-width: 1024px) 50vw, 100vw"
@@ -400,8 +400,14 @@ const Home = () => {
                 aria-label={`View ${card.title}`}
                 className="group block rounded-2xl overflow-hidden bg-white shadow-card border border-slate-200/80 hover:-translate-y-1 hover:border-slate-300 transition-all duration-200 reveal-up"
               >
-                <div className="h-44 sm:h-48 overflow-hidden bg-slate-100">
-                  <img src={card.image} alt={card.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="relative h-44 sm:h-48 overflow-hidden bg-slate-100">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
                 <div className="bg-gradient-to-r from-navyDark to-[#133563] px-4 py-3.5 flex items-center justify-between gap-2 text-white">
                   <div className="flex items-center gap-3 min-w-0">
@@ -425,8 +431,14 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-7 items-center">
             <div className="lg:col-span-5 reveal-up">
-              <div className="relative rounded-2xl overflow-hidden shadow-card border border-slate-200 group">
-                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="R.K Global Co. Manufacturing Facility" className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-card border border-slate-200 group">
+                <Image
+                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+                  alt="R.K Global Co. Manufacturing Facility"
+                  fill
+                  sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 42vw, 100vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
                 <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-xl shadow-md border border-slate-200 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-brandBlue" />
                   <span className="font-heading font-extrabold text-xs sm:text-sm text-navyDark tracking-wide">R.K GLOBAL CO.</span>

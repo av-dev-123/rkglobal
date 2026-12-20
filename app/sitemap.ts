@@ -5,7 +5,7 @@ import { SITE_URL } from "./seo";
 const sitemap = (): MetadataRoute.Sitemap => [
   {
     url: new URL("/", SITE_URL).toString(),
-    images: [new URL("/assets/homepage-banner.png", SITE_URL).toString()],
+    images: [new URL("/assets/homepage-banner.webp", SITE_URL).toString()],
   },
   {
     url: new URL("/about", SITE_URL).toString(),

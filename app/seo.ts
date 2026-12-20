@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://rkglobalco.com";
+export const SITE_URL = "https://www.rkglobalco.com";
 export const SITE_NAME = "R.K. Global Co.";
 export const SITE_DESCRIPTION =
   "R.K. Global Co. manufactures and exports bicycle parts, tractor parts, rotavator parts, and auto parts. Explore product categories and contact us for specifications, availability, and export enquiries.";
-export const DEFAULT_OG_IMAGE = "/assets/homepage-banner.png";
+export const DEFAULT_OG_IMAGE = "/assets/homepage-share.webp";
 
 type PageMetadataInput = {
   title: string;
@@ -12,6 +12,8 @@ type PageMetadataInput = {
   path: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 };
 
 export const createPageMetadata = ({
@@ -20,6 +22,8 @@ export const createPageMetadata = ({
   path,
   image = DEFAULT_OG_IMAGE,
   imageAlt = `${SITE_NAME} product range`,
+  imageWidth = 1200,
+  imageHeight = 630,
 }: PageMetadataInput): Metadata => {
   const socialTitle = `${title} | ${SITE_NAME}`;
 
@@ -33,7 +37,7 @@ export const createPageMetadata = ({
       url: path,
       title: socialTitle,
       description,
-      images: [{ url: image, alt: imageAlt }],
+      images: [{ url: image, alt: imageAlt, width: imageWidth, height: imageHeight }],
     },
     twitter: {
       card: "summary_large_image",

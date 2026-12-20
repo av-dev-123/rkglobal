@@ -42,6 +42,8 @@ export const metadata: Metadata = {
       {
         url: DEFAULT_OG_IMAGE,
         alt: `${SITE_NAME} product range and export markets`,
+        width: 1200,
+        height: 630,
       },
     ],
   },

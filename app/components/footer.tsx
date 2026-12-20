@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { productCategories } from "../data/product-categories";
 
 const Footer = () => (
@@ -10,9 +11,11 @@ const Footer = () => (
             href="#home"
             className="flex items-center gap-2.5 shrink-0 transition-opacity duration-200 hover:opacity-80"
           >
-            <img
+            <Image
               src="/images/logo.png"
               alt="R.K. Global Co. logo"
+              width={559}
+              height={559}
               className="h-auto w-[200px] max-w-[200px] object-contain"
             />
           </a>
