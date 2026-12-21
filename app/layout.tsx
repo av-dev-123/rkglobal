@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
@@ -17,26 +16,32 @@ import {
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
+  display: "swap",
 });
+
+const DEFAULT_TITLE = `${SITE_NAME} | Bicycle, Tractor, Rotavator & Auto Parts Manufacturer & Exporter`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Parts Manufacturer & Exporter`,
+    default: DEFAULT_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
+  applicationName: SITE_NAME,
+  // NOTE: no canonical / openGraph.url here. Set them per page so pages
+  // don't all inherit the homepage URL.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    url: "/",
-    title: `${SITE_NAME} | Bicycle, Tractor, Rotavator & Auto Parts`,
+    locale: "en_IN",
+    title: DEFAULT_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
@@ -49,9 +54,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Bicycle, Tractor, Rotavator & Auto Parts`,
+    title: DEFAULT_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        alt: `${SITE_NAME} product range and export markets`,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -64,11 +74,14 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  // Add after creating your property in Google Search Console (HTML tag method),
+  // unless you verify via DNS:
+  // verification: { google: "YOUR_VERIFICATION_TOKEN" },
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => (
   <html
-    lang="en"
+    lang="en-IN"
     className={`${montserrat.variable} ${openSans.variable} h-full scroll-smooth antialiased`}
   >
     <head>
@@ -79,10 +92,6 @@ const RootLayout = ({ children }: LayoutProps<"/">) => (
       <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      />
-      <Script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        strategy="beforeInteractive"
       />
     </head>
 

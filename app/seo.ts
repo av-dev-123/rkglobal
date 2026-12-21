@@ -6,6 +6,9 @@ export const SITE_DESCRIPTION =
   "R.K. Global Co. manufactures and exports bicycle parts, tractor parts, rotavator parts, and auto parts. Explore product categories and contact us for specifications, availability, and export enquiries.";
 export const DEFAULT_OG_IMAGE = "/assets/homepage-share.webp";
 
+// Use this in app/layout.tsx: export const metadata = { metadataBase, ... }
+export const metadataBase = new URL(SITE_URL);
+
 type PageMetadataInput = {
   title: string;
   description: string;
@@ -14,6 +17,7 @@ type PageMetadataInput = {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  noIndex?: boolean;
 };
 
 export const createPageMetadata = ({
@@ -24,6 +28,7 @@ export const createPageMetadata = ({
   imageAlt = `${SITE_NAME} product range`,
   imageWidth = 1200,
   imageHeight = 630,
+  noIndex = false,
 }: PageMetadataInput): Metadata => {
   const socialTitle = `${title} | ${SITE_NAME}`;
 
@@ -31,9 +36,11 @@ export const createPageMetadata = ({
     title,
     description,
     alternates: { canonical: path },
+    ...(noIndex && { robots: { index: false, follow: false } }),
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
+      locale: "en_IN",
       url: path,
       title: socialTitle,
       description,
@@ -43,13 +50,16 @@ export const createPageMetadata = ({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 };
 
 export const serializeJsonLd = (data: object) =>
-  JSON.stringify(data).replace(/</g, "\\u003c");
+  JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 
 export const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -57,25 +67,44 @@ export const organizationJsonLd = {
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo.png`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/images/logo.png`,
+  },
+  image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
   description: SITE_DESCRIPTION,
   email: "rkglobalco1@gmail.com",
+  // TODO: add your real business address, then uncomment:
+  // address: {
+  //   "@type": "PostalAddress",
+  //   streetAddress: "YOUR STREET ADDRESS",
+  //   addressLocality: "YOUR CITY",
+  //   addressRegion: "YOUR STATE",
+  //   postalCode: "YOUR PIN CODE",
+  //   addressCountry: "IN",
+  // },
+  areaServed: "Worldwide",
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+91 8968440828",
+      telephone: "+91-8968440828",
       contactType: "sales",
+      areaServed: "Worldwide",
+      availableLanguage: ["English", "Hindi", "Punjabi"],
     },
     {
       "@type": "ContactPoint",
-      telephone: "+91 9815142893",
+      telephone: "+91-9815142893",
       contactType: "sales",
+      areaServed: "Worldwide",
+      availableLanguage: ["English", "Hindi", "Punjabi"],
     },
   ],
   sameAs: [
-    "https://www.facebook.com/share/1JM9cDiHp1/?mibextid=wwXIfr",
-    "https://www.linkedin.com/in/rk-global-co-5333a0456?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-    "https://www.instagram.com/rkglobalco?gwpx=eWlpNGE2M2dtMGpt&utm_source=qr",
+    // Facebook share links can't be cleaned; replace with your page's real URL (facebook.com/yourpagename)
+    "https://www.facebook.com/share/1JM9cDiHp1/",
+    "https://www.linkedin.com/in/rk-global-co-5333a0456",
+    "https://www.instagram.com/rkglobalco/",
   ],
   knowsAbout: [
     "Bicycle parts",
@@ -94,3 +123,32 @@ export const websiteJsonLd = {
   publisher: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en-IN",
 };
+
+// Breadcrumbs for category/product pages.
+// Usage: createBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Tractor Parts", path: "/tractor-parts" }])
+export const createBreadcrumbJsonLd = (
+  items: { name: string; path: string }[],
+) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    item: `${SITE_URL}${item.path}`,
+  })),
+});
+
+// Product/category listing pages.
+export const createItemListJsonLd = (
+  items: { name: string; path: string }[],
+) => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    url: `${SITE_URL}${item.path}`,
+  })),
+});
