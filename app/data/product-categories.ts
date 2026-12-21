@@ -1,19 +1,5 @@
 export const productCategories = [
-  {
-    slug: "bicycle-parts",
-    title: "Bicycle Parts",
-    subtitle: "Ride Better. Go Further.",
-    icon: "fa-bicycle",
-    image: "/images/bicycle-cover.webp",
-    imageWidth: 1177,
-    imageHeight: 756,
-    gallery: Array.from(
-      { length: 3 },
-      (_, index) => `/images/bicycle-img-${index + 1}.webp`,
-    ),
-    description:
-      "Explore R.K GLOBAL CO.'s range of bicycle parts and components. Contact us for current product availability and specifications.",
-  },
+ 
   {
     slug: "tractor-parts",
     title: "Tractor Parts",
@@ -57,4 +43,19 @@ export const productCategories = [
     description:
       "Discover our auto parts range for automotive applications. Contact us for current product availability and specifications.",
   },
+   {
+    slug: "bicycle-parts",
+    title: "Bicycle Parts",
+    subtitle: "Ride Better. Go Further.",
+    icon: "fa-bicycle",
+    image: "/images/bicycle-cover.webp",
+    imageWidth: 1177,
+    imageHeight: 756,
+    gallery: Array.from(
+      { length: 3 },
+      (_, index) => `/images/bicycle-img-${index + 1}.webp`,
+    ),
+    description:
+      "Explore R.K GLOBAL CO.'s range of bicycle parts and components. Contact us for current product availability and specifications.",
+  }
 ] as const;
