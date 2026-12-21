@@ -136,7 +136,7 @@ const Header = () => {
               className="flex items-center gap-2 hover:text-brandGold transition-colors duration-200"
             >
               <i className="fa-solid fa-envelope text-sky-400" />
-              <span>rkglobalco1@gmail.co</span>
+              <span>rkglobalco1@gmail.com</span>
             </a>
 
             <div className="flex items-center gap-2">
