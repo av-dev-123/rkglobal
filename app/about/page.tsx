@@ -5,13 +5,13 @@ import { createPageMetadata } from "../seo";
 export const metadata = createPageMetadata({
   title: "About Us",
   description:
-    "Learn about R.K GLOBAL CO., a manufacturer of bicycle, tractor, rotavator, and auto parts.",
+    "Learn about R.K GLOBAL CO., a manufacturer of tractor, rotavator, auto, and bicycle parts.",
   path: "/about",
 });
 
 const priorities = [
   ["fa-shield-halved", "Quality first", "We focus on durable products and dependable standards."],
-  ["fa-gears", "Precision", "Our product range serves bicycle, agricultural, and automotive needs."],
+  ["fa-gears", "Precision", "Our product range serves agricultural, automotive, and bicycle needs."],
   ["fa-handshake", "Customer partnership", "We value clear communication and long-term business relationships."],
   ["fa-globe", "Global outlook", "We serve customers in India and international markets."],
 ] as const;
@@ -36,8 +36,8 @@ const AboutPage = () => (
           Quality parts for work that moves the world.
         </h1>
         <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-200">
-          We are a manufacturer of bicycle, tractor, rotavator, and
-          auto parts, focused on quality, reliability, and lasting customer
+          We are a manufacturer of tractor, rotavator, auto, and bicycle
+          parts, focused on quality, reliability, and lasting customer
           relationships.
         </p>
         <a
@@ -76,8 +76,8 @@ const AboutPage = () => (
           </h2>
           <p className="mt-4 text-sm leading-7 text-slate-600">
             R.K GLOBAL COMPANY works across manufacturing and trade to supply
-            parts for mobility and agriculture. Our range includes bicycle
-            parts, tractor parts, rotavator parts, and auto parts.
+            parts for mobility and agriculture. Our range includes tractor
+            parts, rotavator parts, auto parts, and bicycle parts.
           </p>
           <p className="mt-3 text-sm leading-7 text-slate-600">
             We aim to make every business interaction straightforward, from

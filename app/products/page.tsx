@@ -5,9 +5,9 @@ import { createPageMetadata, serializeJsonLd, SITE_URL } from "@/app/seo";
 
 const PAGE_PATH = "/products";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-const PAGE_TITLE = "Bicycle, Tractor, Rotavator & Auto Parts";
+const PAGE_TITLE = "Tractor, Rotavator, Auto & Bicycle Parts";
 const PAGE_DESCRIPTION =
-  "Browse R.K. Global Co.'s catalog of bicycle parts, tractor parts, rotavator parts and auto parts. Manufactured in India and exported worldwide. Enquire today.";
+  "Browse R.K. Global Co.'s catalog of tractor parts, rotavator parts, auto parts and bicycle parts. Manufactured in India and exported worldwide. Enquire today.";
 
 // Show a short preview per category here. The full gallery lives on each
 // category page, which avoids duplicate content and keeps this page light.
@@ -17,7 +17,7 @@ export const metadata = createPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: PAGE_PATH,
-  imageAlt: "R.K. Global Co. bicycle, tractor, rotavator and auto parts catalog",
+  imageAlt: "R.K. Global Co. tractor, rotavator, auto and bicycle parts catalog",
 });
 
 const productsJsonLd = {
@@ -81,11 +81,11 @@ const ProductsPage = () => (
         </nav>
 
         <h1 className="mt-4 font-heading text-3xl font-extrabold sm:text-4xl">
-          Bicycle, Tractor, Rotavator &amp; Auto Parts
+          Tractor, Rotavator, Auto &amp; Bicycle Parts
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
-          R.K. Global Co. manufactures and exports bicycle parts, tractor
-          parts, rotavator parts and auto parts from India to customers in
+          R.K. Global Co. manufactures and exports tractor parts, rotavator
+          parts, auto parts and bicycle parts from India to customers in
           Nepal, Bangladesh, Sri Lanka, UAE and Kenya. Choose a category to see
           its full catalog, then contact us for specifications, availability
           and export enquiries.

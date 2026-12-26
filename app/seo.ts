@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.rkglobalco.com";
 export const SITE_NAME = "R.K. Global Co.";
 export const SITE_DESCRIPTION =
-  "R.K. Global Co. manufactures and exports bicycle parts, tractor parts, rotavator parts, and auto parts. Explore product categories and contact us for specifications, availability, and export enquiries.";
+  "R.K. Global Co. manufactures and exports tractor parts, rotavator parts, auto parts, and bicycle parts. Explore product categories and contact us for specifications, availability, and export enquiries.";
 export const DEFAULT_OG_IMAGE = "/assets/homepage-share.webp";
 
 // Use this in app/layout.tsx: export const metadata = { metadataBase, ... }
@@ -107,10 +107,10 @@ export const organizationJsonLd = {
     "https://www.instagram.com/rkglobalco/",
   ],
   knowsAbout: [
-    "Bicycle parts",
     "Tractor parts",
     "Rotavator parts",
     "Auto parts",
+    "Bicycle parts",
   ],
 };
 

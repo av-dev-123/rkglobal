@@ -152,7 +152,7 @@ const ExportMap = () => {
     const indiaOrigin: [number, number] = [30.901, 75.8573];
     const destinations = [
       { id: "nepal", name: "Nepal", coords: [27.7172, 85.324] as [number, number], region: "South Asia Corridor", cargo: "Tractor, Rotavator & Bicycle Parts", offset: 3.2 },
-      { id: "bangladesh", name: "Bangladesh", coords: [23.8103, 90.4125] as [number, number], region: "South Asia Corridor", cargo: "Bicycle Components & Agricultural Parts", offset: 3.6 },
+      { id: "bangladesh", name: "Bangladesh", coords: [23.8103, 90.4125] as [number, number], region: "South Asia Corridor", cargo: "Agricultural Parts & Bicycle Components", offset: 3.6 },
       { id: "srilanka", name: "Sri Lanka", coords: [7.8731, 80.7718] as [number, number], region: "Indian Ocean Maritime Route", cargo: "Auto Parts, Tractor & Bicycle Spares", offset: -3.5 },
       { id: "uae", name: "UAE", coords: [25.2048, 55.2708] as [number, number], region: "Middle East Gulf Corridor", cargo: "Precision Auto & Industrial Components", offset: 4.5 },
       { id: "kenya", name: "Kenya", coords: [-1.2921, 36.8219] as [number, number], region: "East Africa Maritime Route", cargo: "Agricultural Tractor & Rotavator Parts", offset: 6.5 },

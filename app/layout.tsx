@@ -25,7 +25,7 @@ const openSans = Open_Sans({
   display: "swap",
 });
 
-const DEFAULT_TITLE = `${SITE_NAME} | Bicycle, Tractor, Rotavator & Auto Parts Manufacturer & Exporter`;
+const DEFAULT_TITLE = `${SITE_NAME} | Tractor, Rotavator, Auto & Bicycle Parts Manufacturer & Exporter`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

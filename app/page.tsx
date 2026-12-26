@@ -11,7 +11,7 @@ import {
 } from "./seo";
 
 export const metadata = createPageMetadata({
-  title: "Bicycle, Tractor & Auto Parts Manufacturer",
+  title: "Tractor, Rotavator, Auto & Bicycle Parts Manufacturer",
   description: SITE_DESCRIPTION,
   path: "/",
 });
@@ -79,7 +79,7 @@ const Home = () => (
               Your Trusted Partner in Precision Parts &amp; Agricultural Solutions.
             </p>
             <p className="mt-2 text-sm text-slate-700 leading-relaxed max-w-md">
-              Manufacturer and exporter of bicycle parts, tractor parts, rotavator parts and auto parts.
+              Manufacturer and exporter of tractor parts, rotavator parts, auto parts and bicycle parts.
             </p>
             <ul className="mt-4 space-y-2 text-sm font-semibold text-slate-800">
               {["Premium Quality Products", "Innovative Manufacturing", "Global Presence"].map((item) => (
@@ -178,7 +178,7 @@ const Home = () => (
           <div className="lg:col-span-4 reveal-up">
             <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-navyDark mb-3">About R.K GLOBAL CO.</h2>
             <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed">
-              <strong className="text-navyDark font-bold">R.K GLOBAL COMPANY</strong> is a leading manufacturer of high-quality Bicycle Parts, Tractor Parts, Rotavator Parts, and Auto Parts. We are committed to delivering durable, precision-engineered products that meet the highest standards of quality, reliability, and performance.
+              <strong className="text-navyDark font-bold">R.K GLOBAL COMPANY</strong> is a leading manufacturer of high-quality Tractor Parts, Rotavator Parts, Auto Parts, and Bicycle Parts. We are committed to delivering durable, precision-engineered products that meet the highest standards of quality, reliability, and performance.
             </p>
             <div className="mt-5">
               <Link href="/about" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-navyDark to-brandBlue text-white font-heading font-bold text-xs sm:text-sm shadow-md hover:brightness-105 hover:-translate-y-0.5 transition-all duration-200">
