@@ -8,10 +8,13 @@ export const productCategories = [
     image: "/images/tractor-cover.webp",
     imageWidth: 1600,
     imageHeight: 900,
-    gallery: Array.from(
-      { length: 10 },
-      (_, index) => `/images/tractor-img-${index + 1}.webp`,
-    ),
+    gallery: [
+      ...Array.from(
+        { length: 10 },
+        (_, index) => `/images/tractor-img-${index + 1}.webp`,
+      ),
+      "/images/tractor-img-11.jpeg",
+    ],
     description:
       "Find out about our tractor parts for agricultural applications. Contact us for current product availability and specifications.",
   },
