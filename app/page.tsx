@@ -10,12 +10,18 @@ import {
   serializeJsonLd,
 } from "./seo";
 
-export const metadata = createPageMetadata({
-  title: "Tractor, Rotavator, Auto & Bicycle Parts Manufacturer",
+const homeMetadata = createPageMetadata({
+  title: "R.K. Global Co.",
   description: SITE_DESCRIPTION,
   path: "/",
 });
 
+export const metadata = {
+  ...homeMetadata,
+  title: { absolute: "R.K. Global Co." },
+  openGraph: { ...homeMetadata.openGraph, title: "R.K. Global Co." },
+  twitter: { ...homeMetadata.twitter, title: "R.K. Global Co." },
+};
 const values = [
   ["fa-shield-halved", "Uncompromising Quality"],
   ["fa-gears", "Precision Engineering"],
